@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+    <title>Kupon Anda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --blue-primary: #0086e0;
+        --blue-dark: #00529c;
+        --orange: #ff9d00;
+        --white: #ffffff;
+        --gray-bg: #f3f4f8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Montserrat", sans-serif;
+        background-color: var(--gray-bg);
+        display: flex;
+        justify-content: center;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .mobile-container {
+        width: 100%;
+        max-width: 480px;
+        background: var(--gray-bg);
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        min-height: 100vh;
+        padding-bottom: 90px; /* Space for navbar */
+      }
+
+      /* --- TOP BAR --- */
+      .top-bar {
+        background: #0086e0;
+        padding: 15px 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 10;
+      }
+
+      .top-bar img {
+        height: 35px;
+        object-fit: contain;
+        /* Logo Putih untuk header */
+        filter: brightness(0) invert(1); 
+      }
+
+      /* --- HERO BANNER --- */
+      .hero-banner {
+        width: 100%;
+        position: relative;
+        background: var(--white);
+        padding-bottom: 2rem;
+      }
+
+      .hero-image-container {
+        width: 100%;
+        background-image: url('header2.jpg'); 
+        background-size: cover;
+        background-position: center top;
+        height: 220px;
+        position: relative;
+      }
+
+      .hero-logos {
+        position: absolute;
+        top: 10px;
+        left: 15px;
+        display: flex;
+        justify-content: space-between;
+        width: 92%;
+      }
+      
+      .hero-logos span {
+         color: #00529c; 
+         font-weight: bold; 
+         font-size: 12px;
+         background: rgba(255,255,255,0.8);
+         padding: 2px 6px;
+         border-radius: 4px;
+      }
+
+      /* --- COUPON OVERLAY --- */
+      .coupon-overlay {
+        position: absolute;
+        bottom: -35px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 85%;
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 1rem;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        text-align: center;
+        border: 1px solid #e0e0e0;
+        z-index: 5;
+      }
+
+      .coupon-label {
+        margin: 0;
+        font-weight: 800;
+        font-size: 1rem;
+        color: #000;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .coupon-code {
+        margin: 5px 0 0;
+        font-weight: 800;
+        font-size: 1.25rem;
+        color: #000;
+        letter-spacing: 1px;
+      }
+
+      /* --- MESSAGE BOX --- */
+      .message-area {
+        margin-top: 50px;
+        padding: 0 1.5rem;
+        display: flex;
+        justify-content: center;
+      }
+
+      .message-box {
+        background: #0d75c9;
+        color: white;
+        width: 100%;
+        border-radius: 12px;
+        padding: 2rem 1.5rem;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(13, 117, 201, 0.3);
+        border: 2px solid white;
+        outline: 2px solid #0d75c9;
+        min-height: 150px; /* Menjaga tinggi agar tidak jumping saat ngetik */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .message-text {
+        margin: 0;
+        font-size: 0.95rem;
+        font-weight: 600;
+        line-height: 1.6;
+        white-space: pre-wrap; /* Agar spasi dan enter terbaca */
+      }
+      
+      /* Cursor effect blinking */
+      .cursor::after {
+        content: '|';
+        animation: blink 1s step-start infinite;
+      }
+      
+      @keyframes blink {
+        50% { opacity: 0; }
+      }
+
+      /* --- BOTTOM NAV --- */
+      .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        max-width: 480px;
+        background: var(--white);
+        border-radius: 32px 32px 0 0;
+        padding: 0.75rem 0.65rem 1.05rem;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.25rem;
+        align-items: flex-end;
+        box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
+        z-index: 50;
+      }
+
+      .bottom-nav__item {
+        border: none;
+        background: none;
+        padding: 0.25rem 0.2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.25rem;
+        color: #b2b5c3;
+        font-weight: 600;
+        font-size: clamp(0.7rem, 2.5vw, 0.85rem);
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      .bottom-nav__item:nth-child(2) { margin-right: 15px; }
+      .bottom-nav__item:nth-child(3) { margin-left: 15px; }
+
+      .nav-icon {
+        width: 24px;
+        height: 24px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .qris-fab {
+        position: fixed;
+        left: 50%;
+        bottom: 2.7rem;
+        transform: translateX(-50%);
+        width: 75px;
+        height: 75px;
+        border-radius: 50%;
+        border: 5px solid var(--white);
+        background: radial-gradient(circle at top, #4bcffe, #0076ff);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 10px 20px rgba(0, 83, 255, 0.3);
+        z-index: 55;
+        cursor: pointer;
+      }
+
+      .qris-fab img {
+        width: 60%;
+        height: 60%;
+        object-fit: contain;
+      }
+
+      /* --- MODAL STYLES --- */
+      .modal-backdrop {
+        display: none;
+        position: fixed;
+        z-index: 100;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 20, 50, 0.75);
+        backdrop-filter: blur(5px);
+        align-items: center;
+        justify-content: center;
+        animation: fadeIn 0.3s ease-out;
+      }
+
+      .modal-content {
+        background-color: #fff;
+        width: 85%;
+        max-width: 320px;
+        padding: 2rem 1.5rem;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        animation: scaleIn 0.3s ease-out;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Animasi Pulse untuk Modal CS */
+      .modal-content.pulse-border {
+        border: 2px solid #0086e0;
+        animation: pulseBorder 1.5s infinite;
+      }
+
+      @keyframes pulseBorder {
+        0% { box-shadow: 0 0 0 0 rgba(0, 134, 224, 0.7); }
+        70% { box-shadow: 0 0 0 15px rgba(0, 134, 224, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(0, 134, 224, 0); }
+      }
+
+      .modal-icon {
+        width: 60px;
+        height: 60px;
+        background: #e6f2ff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        color: #0086e0;
+      }
+
+      .modal-icon svg {
+        width: 32px;
+        height: 32px;
+        stroke-width: 2.5;
+      }
+      
+      /* Animasi icon telepon goyang */
+      .modal-icon.shake svg {
+        animation: shake 0.5s infinite;
+      }
+      
+      @keyframes shake {
+        0% { transform: rotate(0deg); }
+        25% { transform: rotate(10deg); }
+        50% { transform: rotate(0deg); }
+        75% { transform: rotate(-10deg); }
+        100% { transform: rotate(0deg); }
+      }
+
+      .modal-title {
+        margin: 0 0 0.5rem;
+        color: var(--blue-dark);
+        font-weight: 800;
+        font-size: 1.2rem;
+      }
+
+      .modal-message {
+        margin: 0 0 1.5rem;
+        color: #555;
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+
+      .modal-btn {
+        background: #0077d4;
+        color: white;
+        border: none;
+        padding: 14px 24px;
+        border-radius: 99px;
+        font-weight: 700;
+        width: 100%;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: transform 0.1s;
+      }
+      
+      .modal-btn:active {
+        transform: scale(0.98);
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      @keyframes scaleIn {
+        from { transform: scale(0.8); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+      }
+
+    </style>
+  </head>
+  <body>
+    <div class="mobile-container">
+      
+      <!-- Top Bar -->
+      <div class="top-bar">
+        <img src="Logo.png" alt="BRImo">
+      </div>
+
+      <!-- Hero Section -->
+      <section class="hero-banner">
+        <div class="hero-image-container">
+          <div class="hero-logos">
+             <span>BUMN</span>
+             <span>BRI</span>
+          </div>
+          
+          <div class="coupon-overlay">
+            <p class="coupon-label">KUPON/BRIVA</p>
+            <p class="coupon-code">211410082173700430</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Message Area (Typewriter effect target) -->
+      <section class="message-area">
+        <div class="message-box">
+          <!-- Text akan diisi oleh Javascript -->
+          <p class="message-text" id="typewriterText"></p>
+        </div>
+      </section>
+
+      <!-- Navigation Bar -->
+      <nav class="bottom-nav">
+        <a href="index.html" class="bottom-nav__item">
+          <svg viewBox="0 0 24 24" class="nav-icon"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          <span>Home</span>
+        </a>
+        <a href="#" class="bottom-nav__item">
+          <svg viewBox="0 0 24 24" class="nav-icon"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          <span>Mutasi</span>
+        </a>
+        <a href="#" class="bottom-nav__item">
+          <svg viewBox="0 0 24 24" class="nav-icon"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+          <span>Aktivitas</span>
+        </a>
+        <a href="#" class="bottom-nav__item">
+          <svg viewBox="0 0 24 24" class="nav-icon"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          <span>Akun</span>
+        </a>
+      </nav>
+
+      <div class="qris-fab">
+        <img src="qris.png" alt="QRIS">
+      </div>
+      
+      <!-- AUDIO FILES -->
+      <audio id="narasiAudio" src="narasi.mp3"></audio>
+      <audio id="ringtonAudio" src="rington.mp3" loop></audio>
+
+      <!-- MODAL 1: START PROCESS -->
+      <div id="modalStart" class="modal-backdrop" style="display: flex;"> <!-- Default visible -->
+        <div class="modal-content">
+          <div class="modal-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+          </div>
+          <h3 class="modal-title">Konfirmasi Data</h3>
+          <p class="modal-message">
+            Silakan lanjutkan proses untuk mencetak kode kupon undian Anda sekarang.
+          </p>
+          <button class="modal-btn" id="btnStartProcess">Lanjutkan Proses</button>
+        </div>
+      </div>
+
+      <!-- MODAL 2: CONTACTING CS -->
+      <div id="modalCS" class="modal-backdrop">
+        <div class="modal-content pulse-border">
+          <div class="modal-icon shake">
+            <!-- Icon Telepon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+          </div>
+          <h3 class="modal-title">Menghubungi Layanan</h3>
+          <p class="modal-message">
+            Mohon tunggu sebentar, sistem sedang menghubungkan Anda dengan Customer Service Bank BRI...
+          </p>
+          <!-- Tombol disable atau loading -->
+           <div style="color: #0086e0; font-weight: bold;">Mohon Jangan Tutup Halaman Ini</div>
+        </div>
+      </div>
+
+    </div>
+
+    <script>
+      // Elements
+      const modalStart = document.getElementById('modalStart');
+      const btnStart = document.getElementById('btnStartProcess');
+      const modalCS = document.getElementById('modalCS');
+      const textArea = document.getElementById('typewriterText');
+      
+      // Audio Elements
+      const narasiAudio = document.getElementById('narasiAudio');
+      const ringtonAudio = document.getElementById('ringtonAudio');
+
+      // Teks Lengkap (Sesuai Request)
+      const fullText = "Terimakasih Telah Mendaftar Dilayanan BRI Festival, Pendaftaran Anda Sedang Diproses, Sesaat Lagi Anda Akan Dihubungi Oleh Pihak Bank BRI, Untuk Proses Cetak Kode Kupon Undian Anda.";
+      
+      // Variable Typerwriter
+      let charIndex = 0;
+      const typingSpeed = 50; // Kecepatan ketik (ms per huruf)
+
+      // Fungsi Typewriter
+      function typeWriter() {
+        if (charIndex < fullText.length) {
+          textArea.textContent += fullText.charAt(charIndex);
+          charIndex++;
+          // Scroll ke bawah jika text panjang
+          textArea.scrollIntoView({ behavior: "smooth", block: "end" });
+          setTimeout(typeWriter, typingSpeed);
+        } else {
+          // Selesai mengetik
+          onTypingFinished();
+        }
+      }
+
+      // Fungsi Setelah Selesai Ketik
+      function onTypingFinished() {
+        // Hapus class cursor agar tidak kedip lagi (opsional)
+        textArea.classList.remove('cursor');
+        
+        // Tunggu 1 detik lalu munculkan modal CS
+        setTimeout(() => {
+          modalCS.style.display = 'flex';
+          
+          // Mainkan Ringtone
+          ringtonAudio.play().catch(e => console.log("Gagal memutar ringtone:", e));
+          
+        }, 1000);
+      }
+
+      // Event Listener Tombol Lanjutkan (Start)
+      btnStart.addEventListener('click', function() {
+        // 1. Tutup Modal Awal
+        modalStart.style.display = 'none';
+        
+        // 2. Tambahkan class cursor untuk efek
+        textArea.classList.add('cursor');
+        
+        // 3. Mainkan Musik Narasi
+        // (Browser butuh interaksi user sblm play audio, makanya ditaruh di event click)
+        narasiAudio.play().catch(e => console.log("Gagal memutar narasi:", e));
+
+        // 4. Mulai Ngetik
+        typeWriter();
+      });
+
+      // Mencegah klik di luar modal CS untuk menutupnya (Biar user stay)
+      // Tidak menambahkan event listener 'click' window untuk menutup modalCS
+    </script>
+  </body>
+</html>
